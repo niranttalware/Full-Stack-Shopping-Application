@@ -160,33 +160,47 @@ The "Database connection failed" lines you may see when running `cf:preview` com
 
 ## Deploy to Cloudflare
 
-**Requirements:** a Cloudflare account and `npx wrangler login`.
+**Requirements:** a Cloudflare account. Run all commands from `e-com_backend`.
 
-1. **Create the D1 database** (once) and put its `database_id` in `e-com_backend/wrangler.jsonc`:
+**One-time setup**
+
+1. **Install dependencies and log in:**
    ```bash
    cd e-com_backend
+   npm install
+   npx wrangler login
+   npx wrangler whoami      # confirm you are logged in
+   ```
+2. **Create the D1 database** and put its `database_id` in `wrangler.jsonc`:
+   ```bash
    npx wrangler d1 create shopping-app-db
    ```
-2. **Apply the schema** (once, plus seed data as needed):
+3. **Apply the schema and seed data:**
    ```bash
-   npx wrangler d1 execute shopping-app-db --remote --file=db/d1-schema.sql
+   npm run d1:schema:remote
    ```
-3. **Set the JWT secret** (once):
+4. **Set the JWT secret:**
    ```bash
    npx wrangler secret put JWT_SECRET
    ```
-4. **Build the frontend.** `.env.production` leaves `REACT_APP_API_URL` empty, so the app calls relative `/api/...` paths on the same domain:
-   ```bash
-   cd ../e-com_frontend
-   npm run build
-   ```
-5. **Deploy the Worker** (serves the build folder plus the API):
-   ```bash
-   cd ../e-com_backend
-   npx wrangler deploy
-   ```
+
+**Every deploy**
+
+```bash
+npm run cf:dry-run     # optional: build and validate, uploads nothing
+npm run cf:deploy      # builds the frontend, then deploys the Worker
+```
+
+`cf:deploy` builds the frontend first (`.env.production` leaves `REACT_APP_API_URL` empty, so the app calls relative `/api/...` paths on the same domain), then deploys the Worker, which serves the build folder plus the API. After deploying, open the live URL, hard-refresh (`Ctrl+Shift+R`) and check login, cart and orders.
 
 `run_worker_first: ["/api/*"]` in `wrangler.jsonc` sends API requests to Express, and every other path falls back to the React app so client-side routing works.
+
+**If a deploy breaks the site**
+
+```bash
+npx wrangler deployments list   # see recent versions
+npx wrangler rollback           # return to the previous version
+```
 
 Local MySQL data and Cloudflare D1 data are separate databases.
 

@@ -17,11 +17,12 @@ const StatusBadge = ({ status }: { status: string }) => {
 
 const Orders = () => {
   const [loading, setLoading] = React.useState(true);
-  React.useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1500);
-    return () => clearTimeout(timer);
-  }, []);
+  const fetchOrders = useOrderStore((state) => state.fetchOrders);
   const orders = useOrderStore((state) => state.orders);
+
+  React.useEffect(() => {
+    fetchOrders().finally(() => setLoading(false));
+  }, [fetchOrders]);
 
   if (orders.length === 0) {
     return (
@@ -43,10 +44,10 @@ const Orders = () => {
         {orders.map((order) => (
           <div
             key={order.id}
-            className="items-start sm:items-center justify-between bg-gradient-to-br from-blue-100 to-gray-200 shadow-md rounded-lg p-8"
+            className="flex flex-col items-start justify-between bg-gradient-to-br from-blue-100 to-gray-200 shadow-md rounded-lg p-4 sm:p-8"
           >
             {/* TOP ROW: Date + Total + Status */}
-            <div className="flex justify-between items-center">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 w-full border-b pb-4 mb-4 border-gray-300">
               <span className="font-semibold flex items-center gap-2 text-gray-700">
                 <Calendar className="w-5 h-5 text-blue-600" />
                 {new Date(order.date).toLocaleString()}
@@ -61,12 +62,12 @@ const Orders = () => {
             </div>
 
             {/* ITEMS LIST */}
-            <div className="lg:col-span-2 space-y-4">
+            <div className="w-full space-y-4">
               {order.items.map((item) => (
                 <Link
                   key={item.productId}
                   to={`/orders/${order.id}`}
-                  className="flex justify-between p-2 rounded-lg transition-all"
+                  className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 p-2 rounded-lg transition-all"
                 >
                   <div className="flex items-start sm:items-center space-x-4 w-full sm:w-2/3">
                     <div className="w-24 h-24 bg-gray-50 rounded-lg flex items-center justify-center overflow-hidden">

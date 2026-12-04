@@ -9,7 +9,7 @@ const Skeletoncheckout: React.FC<SkeletonCheckoutProps> = ({
   showAddressForm,
 }) => {
   return (
-    <div className="w-full px-6 min-h-screen py-10 animate-pulse">
+    <div className="w-full px-3 sm:px-6 min-h-screen py-10 animate-pulse">
       {/* Header */}
       <div className="flex items-center justify-center gap-2 mb-10">
         <div className="w-8 h-8 skeleton-box rounded-full" />
@@ -69,7 +69,7 @@ const Skeletoncheckout: React.FC<SkeletonCheckoutProps> = ({
 
       {/* Address Form – only when visible */}
       {showAddressForm && (
-        <div className="mt-12 bg-white shadow-lg rounded-2xl p-8 max-w-full mx-auto">
+        <div className="mt-12 bg-white shadow-lg rounded-2xl p-4 sm:p-8 max-w-full mx-auto">
           <div className="flex items-center gap-2 mb-6">
             <div className="w-6 h-6 skeleton-box rounded-full" />
             <div className="h-6 w-40 skeleton-box rounded-md" />

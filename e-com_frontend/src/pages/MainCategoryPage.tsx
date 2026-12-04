@@ -44,12 +44,12 @@ const MainCategoryPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="bg-gray-100 min-h-screen p-6 rounded-xl">
+      <div className="bg-gray-100 min-h-screen p-3 sm:p-6 rounded-xl">
         {/* Heading shimmer */}
         <div className="h-8 w-56 skeleton-box mb-8"></div>
 
         {/* Grid skeletons */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {Array.from({ length: 8 }).map((_, i) => (
             <div className="hover:shadow-2xl transition-all duration-300 rounded-2xl overflow-hidden flex flex-col group h-full min-h-[480px] bg-white p-4 border">
               {/* Image */}
@@ -86,14 +86,14 @@ const MainCategoryPage: React.FC = () => {
 
   if (searchTerm) {
     return (
-      <div className="p-6 bg-gray-100 rounded-xl">
+      <div className="p-3 sm:p-6 bg-gray-100 rounded-xl">
         <h2 className="text-2xl font-medium mb-10 text-gray-800 flex items-center gap-2">
           <Search className="w-8 h-8 mt-1 mr-2 ml-1 " /> Results for "
           {searchTerm}"
         </h2>
 
         {filteredProducts.length ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
             {filteredProducts.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
@@ -106,7 +106,7 @@ const MainCategoryPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-gray-100 min-h-screen p-6 rounded-xl">
+    <div className="bg-gray-100 min-h-screen p-3 sm:p-6 rounded-xl">
       <h1 className="text-3xl font-bold mb-8 mt-1 capitalize">
         {mainCategory} Products
       </h1>
@@ -114,7 +114,7 @@ const MainCategoryPage: React.FC = () => {
       {products.length === 0 ? (
         <p>No products found.</p>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

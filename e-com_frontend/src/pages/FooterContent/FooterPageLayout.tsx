@@ -25,7 +25,7 @@ const FooterPageLayout = ({
       </div>
 
       {/* Header */}
-      <div className="max-w-4xl mx-auto bg-white rounded-xl shadow p-6 mb-6 border border-gray-200 flex items-center gap-3">
+      <div className="max-w-4xl mx-auto bg-white rounded-xl shadow p-4 sm:p-6 mb-6 border border-gray-200 flex items-center gap-3">
         <div className="p-3 bg-indigo-100 text-indigo-600 rounded-full shadow">
           <Icon size={28} />
         </div>
@@ -33,7 +33,7 @@ const FooterPageLayout = ({
       </div>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto bg-white rounded-xl shadow p-6 border border-gray-200 space-y-4">
+      <div className="max-w-4xl mx-auto bg-white rounded-xl shadow p-4 sm:p-6 border border-gray-200 space-y-4">
         {children}
       </div>
 

@@ -3,7 +3,7 @@ import "../../styles/shimmer.css";
 
 const SkeletonHome = () => {
   return (
-    <div className="p-6 bg-gray-100">
+    <div className="p-3 sm:p-6 bg-gray-100">
       {/* ================= HERO BANNER ================= */}
       <div className="rounded-xl h-64 w-full mb-12 skeleton-box" />
 

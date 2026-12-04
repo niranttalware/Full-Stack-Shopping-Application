@@ -1,0 +1,27 @@
+services:
+  frontend:
+    build:
+      context: ./e-com_frontend
+
+    ports:
+      - "3000:80"
+
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./e-com_backend
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      # Local-only (the live app runs on Cloudflare Workers + D1).
+      # Values come from a git-ignored .env file next to this one.
+      DB_HOST: ${DB_HOST}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      DB_NAME: ${DB_NAME}
+      DB_PORT: ${DB_PORT:-3306}
+      JWT_SECRET: ${JWT_SECRET}

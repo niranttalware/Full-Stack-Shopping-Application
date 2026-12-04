@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Renamed from "shopping-app-backend" - this Worker now serves BOTH
+  // the frontend (static files) and the backend (/api/* routes), so it
+  // gets a name that doesn't say just "backend" anymore. Deploying under
+  // this new name creates a THIRD, separate Worker on Cloudflare - it
+  // does not touch or overwrite "shopping-app-backend" or
+  // "shopping-app-frontend". Those two are deleted manually afterward,
+  // once this combined one is confirmed working.
+  "name": "shopping-app",
+  "main": "worker-entry.js",
+  "compatibility_date": "2026-09-18",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // D1 is Cloudflare's own built-in database (SQLite). Unlike Hyperdrive,
+  // it needs no external MySQL host - the data lives inside your
+  // Cloudflare account. "binding" is the name your code uses to reach it
+  // (env.DB below); "database_id" identifies exactly which D1 database.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shopping-app-db",
+      "database_id": "a0f8cfee-cc4c-4442-9293-5e27cf6c9575"
+    }
+  ],
+
+  // NEW: this is what turns this backend project into a COMBINED
+  // frontend + backend Worker. "directory" points at the frontend
+  // project's already-built static files (it lives in a sibling folder,
+  // ../e-com_frontend, not inside this project - that's fine, the path
+  // is just relative to this file).
+  //
+  // Without "run_worker_first", Cloudflare's default behavior is:
+  // check the built files first, and only run this Worker's code
+  // (server.js/Express) if no file matches the request. That default
+  // would be a problem for /api/* requests specifically, because
+  // "not_found_handling" below (needed for React Router) rewrites every
+  // unmatched request to index.html - including /api/* ones, which
+  // should instead reach Express. "run_worker_first" fixes exactly that:
+  // any request starting with /api/ always goes to this Worker's code
+  // first, before Cloudflare even looks at the static files.
+  "assets": {
+    "directory": "../e-com_frontend/build",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  }
+}

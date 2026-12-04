@@ -105,9 +105,12 @@ const OrderDetails: React.FC = () => {
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1500);
-    return () => clearTimeout(timer);
-  }, []);
+    if (orders.length === 0) {
+      useOrderStore.getState().fetchOrders().finally(() => setLoading(false));
+    } else {
+      setLoading(false);
+    }
+  }, [orders.length]);
 
   const order = orders.find((o) => o.id === id);
 
@@ -128,12 +131,13 @@ const OrderDetails: React.FC = () => {
   // banner should reflect the *current* (auto) status so UI is consistent
   const banner = getBanner(autoStatus);
 
-  const handleCancel = () => {
-    // allow cancel only if the order is still in the Processing stage (autoStatus)
+  const handleCancel = async () => {
     if (autoStatus === "Processing") {
-      cancelOrder(order.id);
-      toast.success("✅ Order cancelled", { position: "top-center" });
-      navigate("/orders");
+      const success = await cancelOrder(order.id);
+      if (success) {
+        toast.success("✅ Order cancelled", { position: "top-center" });
+        navigate("/orders");
+      }
     } else {
       toast.error("Order cannot be cancelled", { position: "top-center" });
     }
@@ -147,7 +151,7 @@ const OrderDetails: React.FC = () => {
         <Package className="text-blue-600 w-7 h-7" /> Order Details
       </h1>
 
-      <div className="border p-5 rounded-2xl shadow-lg  bg-gradient-to-br from-gray-100 to-gray-100 space-y-8">
+      <div className="border p-3 sm:p-5 rounded-2xl shadow-lg  bg-gradient-to-br from-gray-100 to-gray-100 space-y-8">
         {/* use banner based on autoStatus */}
         <div
           className={`flex items-center gap-3 p-4 rounded-xl ${banner.class}`}
@@ -156,7 +160,7 @@ const OrderDetails: React.FC = () => {
           <p className="font-semibold text-sm">{banner.text}</p>
         </div>
 
-        <div className="flex justify-between items-start bg-gray-50 p-4 rounded-xl">
+        <div className="flex flex-col sm:flex-row justify-between items-start bg-gray-50 p-4 rounded-xl gap-4 sm:gap-0">
           <div>
             <p className="text-gray-800 font-semibold text-lg">
               Order ID: {order.id}
@@ -187,7 +191,7 @@ const OrderDetails: React.FC = () => {
             Delivery Progress
           </h3>
 
-          <div className="flex items-center justify-between relative mt-6">
+          <div className="flex items-center justify-between relative mt-6 overflow-x-auto pb-2 sm:pb-0">
             {/* BACKGROUND LINE */}
             <div className="absolute top-1/2 left-0 w-full h-1 bg-gray-300 -z-10"></div>
 
@@ -244,7 +248,7 @@ const OrderDetails: React.FC = () => {
           {order.items.map((item) => (
             <div
               key={item.productId}
-              className="flex justify-between items-center p-4 bg-gray-50 rounded-xl shadow-sm"
+              className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 bg-gray-50 rounded-xl shadow-sm gap-4 sm:gap-0"
             >
               <div className="flex items-center gap-4">
                 <img

@@ -1,7 +1,9 @@
 // src/store/useOrderStore.ts
 import { create } from "zustand";
+import toast from "react-hot-toast";
+import { apiUrl } from "../api/apiUrl";
 
-interface OrderItem {
+export interface OrderItem {
   productId: string;
   title: string;
   price: number;
@@ -20,40 +22,72 @@ export interface Order {
 
 interface OrderState {
   orders: Order[];
-  addOrder: (order: Order) => void;
+  loading: boolean;
+  fetchOrders: () => Promise<void>;
+  addOrder: (order: Partial<Order>) => Promise<boolean>;
   updateOrderStatus: (id: string, status: Order["status"]) => void;
-  cancelOrder: (id: string) => void;
+  cancelOrder: (id: string) => Promise<boolean>;
 }
 
-const ORDERS_KEY = "orders";
+const API_URL = apiUrl("/api/orders");
 
-const migrate = (orders: any[]): Order[] => {
-  return orders.map((o) => ({
-    ...o,
-    status: (o.status || "Processing") as Order["status"], // ⭐ FORCE correct type
-  }));
-};
+export const useOrderStore = create<OrderState>((set, get) => ({
+  orders: [],
+  loading: false,
 
-const readOrders = (): Order[] => {
-  try {
-    const raw = localStorage.getItem(ORDERS_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return migrate(parsed);
-  } catch {
-    return [];
-  }
-};
+  fetchOrders: async () => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      set({ orders: [], loading: false });
+      return;
+    }
 
-export const useOrderStore = create<OrderState>((set) => ({
-  orders: readOrders(),
+    set({ loading: true });
+    try {
+      const res = await fetch(API_URL, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        set({ orders: data, loading: false });
+      } else {
+        set({ loading: false });
+      }
+    } catch (error) {
+      console.error("Failed to fetch orders:", error);
+      set({ loading: false });
+    }
+  },
 
-  addOrder: (order) => {
-    set((state) => {
-      const updated = [...state.orders, order];
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(updated));
-      return { orders: updated };
-    });
+  addOrder: async (order) => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      toast.error("You must be logged in to place an order");
+      return false;
+    }
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}` 
+        },
+        body: JSON.stringify(order),
+      });
+
+      if (res.ok) {
+        await get().fetchOrders(); // Refresh orders after adding
+        return true;
+      }
+      
+      toast.error("Failed to place order");
+      return false;
+    } catch (error) {
+      console.error("Add order error:", error);
+      toast.error("Server error when placing order");
+      return false;
+    }
   },
 
   updateOrderStatus: (id, status) => {
@@ -61,18 +95,36 @@ export const useOrderStore = create<OrderState>((set) => ({
       const updated: Order[] = state.orders.map((o) =>
         o.id === id ? { ...o, status } : o
       );
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(updated));
       return { orders: updated };
     });
   },
 
-  cancelOrder: (id) => {
-    set((state) => {
-      const updated: Order[] = state.orders.map((o) =>
-        o.id === id ? { ...o, status: "Cancelled" } : o
-      );
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(updated));
-      return { orders: updated };
-    });
+  cancelOrder: async (id) => {
+    const token = localStorage.getItem("token");
+    if (!token) return false;
+
+    try {
+      const res = await fetch(`${API_URL}/${id}/cancel`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (res.ok) {
+        set((state) => {
+          const updated: Order[] = state.orders.map((o) =>
+            o.id === id ? { ...o, status: "Cancelled" } : o
+          );
+          return { orders: updated };
+        });
+        return true;
+      }
+      
+      toast.error("Failed to cancel order");
+      return false;
+    } catch (error) {
+      console.error("Cancel order error:", error);
+      toast.error("Server error cancelling order");
+      return false;
+    }
   },
 }));

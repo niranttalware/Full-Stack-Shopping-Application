@@ -4,7 +4,7 @@ import "../../styles/shimmer.css";
 
 const SkeletonProfile = () => {
   return (
-    <div className="max-w-6xl mx-auto px-6 py-10 animate-pulse">
+    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-10 animate-pulse">
       {/* Page Title */}
       <div className="h-10 w-48 mx-auto skeleton-box mb-10"></div>
 
@@ -64,7 +64,7 @@ const SkeletonProfile = () => {
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="border rounded-xl p-4 bg-gray-50 shadow-sm mb-4 flex items-center gap-4"
+            className="border rounded-xl p-4 bg-gray-50 shadow-sm mb-4 flex flex-col sm:flex-row items-start sm:items-center gap-4"
           >
             <div className="w-20 h-20 rounded skeleton-box"></div>
 

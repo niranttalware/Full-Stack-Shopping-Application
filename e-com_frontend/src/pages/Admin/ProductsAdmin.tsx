@@ -151,42 +151,44 @@ const ProductsAdmin = () => {
 
                       {/* PRODUCT TABLE */}
                       {openSub[mainCat + subCat] && (
-                        <table className="w-full">
-                          <thead>
-                            <tr className="border-b bg-white">
-                              <th className="p-3">ID</th>
-                              <th className="p-3">Title</th>
-                              <th className="p-3">Price</th>
-                              <th className="p-3">Actions</th>
-                            </tr>
-                          </thead>
-
-                          <tbody>
-                            {items.map((p) => (
-                              <tr key={p.id} className="border-b text-center">
-                                <td className="p-3">{p.id}</td>
-                                <td className="p-3">{p.title}</td>
-                                <td className="p-3">{p.price}</td>
-
-                                <td className="p-3 flex gap-3 justify-center">
-                                  <Link
-                                    to={`edit/${p.id}`}
-                                    className="text-blue-500 font-bold"
-                                  >
-                                    Edit
-                                  </Link>
-
-                                  <button
-                                    onClick={() => confirmDelete(p.id)}
-                                    className="text-red-500 font-bold"
-                                  >
-                                    Delete
-                                  </button>
-                                </td>
+                        <div className="w-full">
+                          <table className="w-full block sm:table">
+                            <thead className="hidden sm:table-header-group">
+                              <tr className="border-b bg-white">
+                                <th className="p-3 text-left">ID</th>
+                                <th className="p-3 text-left">Title</th>
+                                <th className="p-3 text-left">Price</th>
+                                <th className="p-3 text-center">Actions</th>
                               </tr>
-                            ))}
-                          </tbody>
-                        </table>
+                            </thead>
+
+                            <tbody className="block sm:table-row-group p-2 sm:p-0">
+                              {items.map((p) => (
+                                <tr key={p.id} className="border-b block sm:table-row text-left mb-4 sm:mb-0 bg-white p-4 sm:p-0 rounded-lg shadow sm:shadow-none border sm:border-b">
+                                  <td className="p-2 sm:p-3 block sm:table-cell font-bold text-gray-800 sm:font-normal sm:text-inherit before:content-['ID:'] before:mr-2 before:font-bold sm:before:content-none">{p.id}</td>
+                                  <td className="p-2 sm:p-3 block sm:table-cell before:content-['Title:'] before:mr-2 before:font-bold sm:before:content-none">{p.title}</td>
+                                  <td className="p-2 sm:p-3 block sm:table-cell text-green-700 sm:text-black font-semibold before:content-['Price:'] before:mr-2 before:font-bold sm:before:content-none">{p.price}</td>
+
+                                  <td className="p-2 sm:p-3 flex sm:table-cell gap-4 justify-start sm:justify-center border-t sm:border-0 mt-3 sm:mt-0 pt-3 sm:pt-3">
+                                    <Link
+                                      to={`edit/${p.id}`}
+                                      className="text-blue-600 font-bold hover:underline"
+                                    >
+                                      Edit
+                                    </Link>
+
+                                    <button
+                                      onClick={() => confirmDelete(p.id)}
+                                      className="text-red-600 font-bold hover:underline"
+                                    >
+                                      Delete
+                                    </button>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
                       )}
                     </div>
                   ),
@@ -200,7 +202,7 @@ const ProductsAdmin = () => {
       {/* DELETE MODAL */}
       {showDeleteModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
-          <div className="bg-white p-8 rounded-xl w-[30%] shadow-xl">
+          <div className="bg-white p-8 rounded-xl w-[90%] sm:w-[50%] md:w-[30%] shadow-xl">
             <h2 className="text-xl font-bold flex items-center gap-2 justify-center">
               <AlertTriangle className="text-red-600" /> Confirm Delete
             </h2>

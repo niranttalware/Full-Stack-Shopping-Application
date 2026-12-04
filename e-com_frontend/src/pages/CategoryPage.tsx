@@ -189,7 +189,7 @@ const CategoryPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-gray-100 min-h-screen p-6 rounded-xl">
+    <div className="bg-gray-100 min-h-screen p-3 sm:p-6 rounded-xl">
       <h1 className="text-3xl font-bold mb-10 mt-1 text-gray-800 flex items-center gap-2">
         <ShoppingCart className="w-8 h-8 mt-1 mr-2 ml-1" /> {categoryName}{" "}
         Products

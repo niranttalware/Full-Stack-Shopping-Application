@@ -96,7 +96,7 @@ const SidebarNav: React.FC<Props> = ({ isOpen, onClose, userName }) => {
         {isOpen && (
           <button
             onClick={onClose}
-            className="absolute top-4 left-[320px] z-[300]"
+            className="hidden md:block absolute top-4 left-[320px] z-[300]"
           >
             <X className="w-9 h-9 text-white border p-1" />
           </button>
@@ -104,7 +104,7 @@ const SidebarNav: React.FC<Props> = ({ isOpen, onClose, userName }) => {
 
         {/* SIDEBAR */}
         <div
-          className={`bg-white w-80 h-full shadow-xl transform transition-all duration-300 ease-out ${
+          className={`bg-white w-[85vw] max-w-[320px] h-full shadow-xl transform transition-all duration-300 ease-out ${
             isOpen
               ? "translate-x-0 scale-100 opacity-100"
               : "-translate-x-full scale-95 opacity-0"
@@ -112,11 +112,17 @@ const SidebarNav: React.FC<Props> = ({ isOpen, onClose, userName }) => {
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="bg-gray-700 text-white px-8 py-4">
-            <h2 className="text-lg font-semibold">
+          <div className="bg-gray-700 text-white px-6 md:px-8 py-4 relative">
+            <button
+              onClick={onClose}
+              className="md:hidden absolute top-4 right-4 text-white p-1"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <h2 className="text-lg font-semibold pr-8">
               {user ? `Hello, ${userName}` : "Hello, Sign in"} 👋
             </h2>
-            <p className="text-sm opacity-90">Welcome to MyShop</p>
+            <p className="text-sm opacity-90">Welcome to ShopHub</p>
           </div>
 
           {/* Scrollable */}
@@ -126,7 +132,7 @@ const SidebarNav: React.FC<Props> = ({ isOpen, onClose, userName }) => {
             onWheel={handleWheel}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
-            className="overflow-y-auto h-[calc(100%-88px)] px-8 py-7 space-y-6"
+            className="overflow-y-auto h-[calc(100%-88px)] px-6 md:px-8 py-7 space-y-6"
           >
             <CategoryTree onClose={onClose} />
 

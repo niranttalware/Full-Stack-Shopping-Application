@@ -11,7 +11,7 @@ import "../styles/shimmer.css"; // 👈 shimmer style import
 // ✅ Skeleton Component (with shimmer)
 const ProductDetailSkeleton: React.FC = () => {
   return (
-    <section className="py-10 bg-gradient-to-br from-blue-100 to-gray-200">
+    <section className="py-10 px-4 sm:px-10 bg-gradient-to-br from-blue-100 to-gray-200 min-h-screen">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Left Image Skeleton */}
         <div className="w-full h-96 skeleton-box rounded-lg"></div>
@@ -84,12 +84,12 @@ const ProductDetail: React.FC = () => {
     );
 
   return (
-    <section className="py-10 bg-gradient-to-br from-blue-100 to-gray-200">
+    <section className="py-10 px-4 sm:px-10 bg-gradient-to-br from-blue-100 to-gray-200 min-h-screen">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <img
           src={product.image}
           alt={product.title}
-          className="w-full h-96 object-contain"
+          className="w-full h-64 md:h-96 object-contain bg-white rounded-xl p-4 shadow-sm"
         />
         <div>
           <h1 className="text-3xl font-bold mb-3 flex items-center gap-2">

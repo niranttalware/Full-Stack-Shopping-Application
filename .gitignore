@@ -17,3 +17,7 @@ pnpm-debug.log*
 
 # System files
 .DS_Store
+
+# Wrangler local state (local D1 copy, caches)
+.wrangler/
+.dev.vars

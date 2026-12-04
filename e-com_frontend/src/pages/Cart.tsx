@@ -21,7 +21,7 @@ const CartSkeleton: React.FC = () => {
         <div className="skeleton-box h-8 w-40 rounded-md" />
       </h1>
 
-      <div className="grid grid-cols-1 lg:grid-cols-1 gap-8 w-[900px] m-auto">
+      <div className="grid grid-cols-1 gap-6 sm:gap-8 w-full max-w-[900px] mx-auto">
         {skeletonItems.map((_, i) => (
           <div
             key={i}
@@ -47,7 +47,7 @@ const CartSkeleton: React.FC = () => {
       </div>
 
       {/* Total + Buttons */}
-      <div className="flex flex-col items-end ml-8 w-full mt-10 space-y-3">
+      <div className="flex flex-col items-end sm:ml-8 w-full mt-10 space-y-3">
         <div className="skeleton-box h-6 w-48 rounded-md" />
         <div className="flex gap-4">
           <div className="skeleton-box h-10 w-32 rounded-md" />
@@ -97,17 +97,17 @@ const Cart: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-1 gap-8 w-[900px] m-auto ">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 w-full max-w-[900px] mx-auto ">
           {/* Left: Items list */}
           <div className="lg:col-span-2 space-y-4">
             {cartItems.map((item) => (
               <div
                 key={item.productId}
-                className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-gradient-to-br from-blue-100 to-gray-200 shadow-md rounded-lg p-8"
+                className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-gradient-to-br from-blue-100 to-gray-200 shadow-md rounded-lg p-4 sm:p-8"
               >
                 {/* Image + title */}
-                <div className="flex items-start sm:items-center space-x-4 w-full sm:w-2/3">
-                  <div className="w-28 h-28 bg-gray-50 rounded-lg flex items-center justify-center overflow-hidden">
+                <div className="flex items-start sm:items-center space-x-3 sm:space-x-4 w-full sm:w-2/3">
+                  <div className="w-20 h-20 sm:w-28 sm:h-28 flex-shrink-0 bg-gray-50 rounded-lg flex items-center justify-center overflow-hidden">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -142,7 +142,7 @@ const Cart: React.FC = () => {
                 </div>
 
                 {/* Controls */}
-                <div className="mt-4 sm:mt-0 flex items-center justify-end space-x-3 w-full sm:w-auto">
+                <div className="mt-4 sm:mt-0 flex flex-wrap items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
                   <div className="flex items-center border rounded-md overflow-hidden">
                     <button
                       onClick={() => {
@@ -186,7 +186,7 @@ const Cart: React.FC = () => {
           </div>
 
           {/* ✅ Total + Proceed Section */}
-          <div className="flex flex-col items-end ml-8 w-full">
+          <div className="flex flex-col items-end sm:ml-8 w-full">
             <h2 className="text-xl font-semibold mb-4 sm:mb-0 flex items-center gap-1">
               <IndianRupee className="w-5 h-5 text-blue-600" />
               Total:{" "}

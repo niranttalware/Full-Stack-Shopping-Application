@@ -48,15 +48,20 @@ const Profile: React.FC = () => {
     toast.success("Address saved", { position: "top-center" });
   };
 
+  // Fetch orders when component mounts if not already fetched
   React.useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1200);
-    return () => clearTimeout(timer);
-  }, []);
+    if (user && orders.length === 0) {
+      useOrderStore.getState().fetchOrders().finally(() => setLoading(false));
+    } else {
+      const timer = setTimeout(() => setLoading(false), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [user, orders.length]);
 
   if (loading) return <SkeletonProfile />;
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-10">
+    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-10">
       <h1 className="text-3xl font-bold mb-10 text-center text-gray-800">
         Your Profile
       </h1>
@@ -218,47 +223,50 @@ const Profile: React.FC = () => {
                   return (
                     <li
                       key={o.id}
-                      className="border rounded-xl p-4 bg-gray-50 shadow-sm flex items-center gap-4"
+                      className="relative border border-gray-200 rounded-xl p-4 bg-white shadow-sm hover:shadow-md transition flex flex-col sm:flex-row items-start sm:items-center gap-4"
                     >
+                      {/* STATUS BADGE - Top Right Corner */}
+                      <div className="absolute top-3 right-3">
+                        <span className="px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold rounded-full">
+                          {o.status}
+                        </span>
+                      </div>
+
                       <img
                         src={firstItem.image}
                         alt={firstItem.title}
-                        className="w-20 h-20 object-contain rounded border bg-white"
+                        className="w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-lg border bg-gray-50 p-1"
                       />
 
-                      <div className="flex-1">
-                        <Link to={`/orders/${o.id}`}>
-                          <p className="text-sm text-gray-500 mb-1">
-                            Order ID:{" "}
-                            <span className="font-semibold">{o.id}</span>
+                      <div className="flex-1 w-full mt-2 sm:mt-0 pr-16 sm:pr-0">
+                        <Link to={`/orders/${o.id}`} className="block">
+                          <p className="text-xs text-gray-500 mb-1 uppercase tracking-wider font-semibold">
+                            Order #{o.id}
                           </p>
 
-                          <p className="font-semibold text-gray-900">
+                          <p className="font-bold text-gray-800 text-sm sm:text-base line-clamp-1">
                             {firstItem.title}
                             {extraCount > 0 && (
-                              <span className="text-sm text-gray-500">
-                                {" "}
-                                + {extraCount} more item(s)
+                              <span className="text-sm font-medium text-gray-500 ml-1">
+                                + {extraCount} more
                               </span>
                             )}
                           </p>
 
-                          <p className="text-sm text-gray-600">
+                          <p className="text-sm text-gray-600 mt-1">
                             Qty: {firstItem.quantity}
                           </p>
 
-                          <p className="text-xs text-gray-500 mt-1">
+                          <p className="text-xs text-gray-400 mt-2 flex items-center gap-1">
                             {new Date(o.date).toLocaleString()}
                           </p>
                         </Link>
                       </div>
 
-                      <div className="text-right">
-                        <p className="text-lg font-bold text-green-700">
+                      <div className="text-left sm:text-right w-full sm:w-auto mt-3 sm:mt-0 pt-3 sm:pt-0 border-t sm:border-none border-gray-100 flex items-center justify-between sm:block">
+                        <span className="text-sm font-semibold text-gray-500 sm:hidden">Total</span>
+                        <p className="text-lg font-extrabold text-green-700">
                           ₹{o.total}
-                        </p>
-                        <p className="text-sm font-semibold text-blue-600">
-                          {o.status}
                         </p>
                       </div>
                     </li>

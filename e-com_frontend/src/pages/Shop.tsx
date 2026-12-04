@@ -58,7 +58,7 @@ const Shop: React.FC = () => {
           </h2>
 
           {filteredProducts.length ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
               {filteredProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
@@ -72,9 +72,9 @@ const Shop: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen mx-auto bg-gradient-to-br from-blue-50 to-gray-200 p-4 rounded-md">
+    <div className="min-h-screen mx-auto bg-gradient-to-br from-blue-50 to-gray-200 p-2 sm:p-4 rounded-md">
       {/* ---------------- SHOP BY CATEGORIES ---------------- */}
-      <section className="py-5 px-4 w-fit">
+      <section className="py-5 px-2 sm:px-4 w-full">
         <h1 className="text-3xl font-bold mb-8 text-gray-800 flex items-center gap-2 animate-fadeIn">
           <ShoppingBag className="w-8 h-8 mt-1 mr-1 text-orange-500" />
           Shop by Categories
@@ -211,8 +211,7 @@ const Shop: React.FC = () => {
             {/* Accessories */}
             <Link
               to="/category/Accessories & Gadgets "
-              className="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-1 h-fit"
-              style={{ flex: "0 0 59%" }}
+              className="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-1 h-fit lg:w-[59%] w-full"
             >
               <div className="p-4">
                 <h3 className="text-xl font-semibold mb-3 text-gray-800 flex items-center gap-2">
@@ -267,8 +266,7 @@ const Shop: React.FC = () => {
             {/* Smartwatches */}
             <Link
               to="/category/Smartwatches"
-              className="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-1 h-fit"
-              style={{ flex: "0 0 40%" }}
+              className="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-1 h-fit lg:w-[40%] w-full"
             >
               <div className="p-4">
                 <h3 className="text-xl font-semibold mb-4 text-gray-800 flex items-center gap-2">

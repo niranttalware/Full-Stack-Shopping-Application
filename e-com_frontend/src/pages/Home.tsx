@@ -57,7 +57,7 @@ const Home: React.FC = () => {
         </h2>
 
         {filteredProducts.length ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
             {filteredProducts.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
@@ -87,34 +87,34 @@ const Home: React.FC = () => {
   /* ----------------- Components ----------------- */
 
   const OfferStickers = () => (
-    <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+    <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 mb-6">
       {[
         { icon: "🔥", title: "Hot Deals" },
         { icon: "🚚", title: "Free Delivery" },
         { icon: "⭐", title: "Top Rated" },
         { icon: "⚡", title: "Fast Checkout" },
       ].map((o) => (
-        <div key={o.title} className="bg-white p-4 rounded-lg shadow">
-          <div className="text-3xl text-center">{o.icon}</div>
-          <div className="font-semibold mt-2 text-center">{o.title}</div>
+        <div key={o.title} className="bg-white p-2 sm:p-4 rounded-lg shadow">
+          <div className="text-2xl sm:text-3xl text-center">{o.icon}</div>
+          <div className="font-semibold text-sm sm:text-base mt-2 text-center">{o.title}</div>
         </div>
       ))}
     </div>
   );
 
   const HeroBanner = () => (
-    <section className="bg-gradient-to-r from-purple-600 to-blue-500 text-white p-12 rounded-xl flex flex-col md:flex-row justify-between items-center shadow-lg max-h-[320px]">
-      <div className="md:w-1/2 space-y-4">
+    <section className="bg-gradient-to-r from-purple-600 to-blue-500 text-white p-6 md:p-12 rounded-xl flex flex-col md:flex-row justify-between items-center shadow-lg md:max-h-[320px]">
+      <div className="w-full md:w-1/2 space-y-4 text-center md:text-left">
         <h1 className="text-2xl md:text-3xl font-extrabold leading-tight">
           Discover Premium Products at Best Prices!
         </h1>
-        <p className="text-lg opacity-90 pb-6">
+        <p className="text-base md:text-lg opacity-90 pb-4 md:pb-6">
           Electronics • Fashion • Accessories • More
         </p>
 
         <Link
           to="/shop"
-          className="px-6 py-3 bg-white text-black rounded-lg shadow font-semibold hover:bg-gray-100 transition"
+          className="inline-block px-6 py-3 bg-white text-black rounded-lg shadow font-semibold hover:bg-gray-100 transition"
         >
           Shop Now →
         </Link>
@@ -123,7 +123,7 @@ const Home: React.FC = () => {
       <img
         src="https://static.vecteezy.com/system/resources/previews/000/669/988/original/vector-shopping-online-banner.jpg"
         alt="Hero banner"
-        className="md:w-1/2 rounded-lg mt-6 md:mt-0 shadow-xl object-cover max-h-[320px]"
+        className="w-full md:w-1/2 rounded-lg mt-6 md:mt-0 shadow-xl object-cover max-h-[200px] md:max-h-[320px]"
       />
     </section>
   );
@@ -155,7 +155,7 @@ const Home: React.FC = () => {
         <Star className="text-yellow-500" /> Trending Products
       </h2>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
         {products.slice(0, 8).map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
@@ -166,7 +166,7 @@ const Home: React.FC = () => {
   const Recommended = () => (
     <div className="mt-12">
       <h2 className="text-2xl font-bold mb-4">Recommended for You</h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
         {topRated.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
@@ -196,7 +196,7 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="bg-gray-100 min-h-screen p-6 rounded-xl">
+    <div className="bg-gray-100 min-h-screen p-3 sm:p-6 rounded-xl">
       <HeroBanner />
       <OfferStickers />
       <FlashSale />

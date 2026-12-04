@@ -34,10 +34,10 @@ const PrivacyPolicy = () => {
       <p className="mt-4">
         For data deletion:{" "}
         <a
-          href="mailto:support@myshop.com"
+          href="mailto:support@shophub.com"
           className="hover:underline text-indigo-600"
         >
-          support@myshop.com
+          support@shophub.com
         </a>
       </p>
     </FooterPageLayout>

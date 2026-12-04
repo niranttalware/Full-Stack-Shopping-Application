@@ -1,7 +1,13 @@
-Admin Login : 
+Demo logins (seeded in the database)
+
+Admin Login:
 admin@gmail.com
 admin@123
 
-User Login
+User Login:
 xyz@gmail.com
 123456
+
+Deployment: Cloudflare Workers + D1 (see e-com_backend/wrangler.jsonc).
+Set the JWT secret with:  npx wrangler secret put JWT_SECRET
+Never store API tokens or secrets in this file.

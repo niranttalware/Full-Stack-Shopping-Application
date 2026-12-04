@@ -58,7 +58,7 @@ const SkeletonShop: React.FC = () => {
         <div className="flex flex-col lg:flex-row gap-4 mt-4">
           <div className="bg-white shadow-lg rounded-xl p-4 w-full lg:w-[59%]">
             <div className="h-6 w-2/3 mb-4 skeleton-box" />
-            <div className="grid grid-cols-4 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
               {Array.from({ length: 8 }).map((_, i) => (
                 <div key={i} className="h-24 skeleton-box rounded-lg" />
               ))}

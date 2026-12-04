@@ -14,10 +14,10 @@ const SkeletonOrders = () => {
         {[1].map((_, i) => (
           <div
             key={i}
-            className="bg-gradient-to-br from-blue-100 to-gray-200 shadow-md rounded-lg p-8 space-y-6"
+            className="bg-gradient-to-br from-blue-100 to-gray-200 shadow-md rounded-lg p-4 sm:p-8 space-y-6"
           >
             {/* TOP ROW */}
-            <div className="flex justify-between items-center">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 w-full border-b pb-4 mb-4 border-gray-300">
               <div className="flex items-center gap-2">
                 <div className="skeleton-box h-5 w-5 rounded-full"></div>
                 <div className="skeleton-box h-5 w-40"></div>
@@ -34,7 +34,7 @@ const SkeletonOrders = () => {
               {[1].map((_, j) => (
                 <div
                   key={j}
-                  className="flex justify-between p-2 rounded-lg items-center"
+                  className="flex flex-col sm:flex-row justify-between p-2 rounded-lg items-start sm:items-center gap-3 sm:gap-0"
                 >
                   {/* IMAGE + TEXT */}
                   <div className="flex items-start space-x-4 w-full sm:w-2/3">

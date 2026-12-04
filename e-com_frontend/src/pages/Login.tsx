@@ -76,7 +76,7 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="h-screen bg-gradient-to-br from-blue-200 to-gray-200 flex flex-col items-center pt-2">
+    <div className="min-h-screen bg-gradient-to-br from-blue-200 to-gray-200 flex flex-col items-center pt-2">
       {/* 🔥 Mini Header (Brand) */}
       <div className="w-full sticky top-0 z-50 bg-gradient-to-br from-gray-200 to-blue-200 p-3 flex items-center gap-3">
         {/* Logo */}
@@ -89,7 +89,7 @@ const Login: React.FC = () => {
 
           {/* Brand Title + Tagline */}
           <div className="flex flex-col leading-tight">
-            <h1 className="text-2xl font-extrabold text-gray-700">MyShop</h1>
+            <h1 className="text-2xl font-extrabold text-gray-700">ShopHub</h1>
             <p className="text-gray-500 text-xs mt-1">
               Your Favorite Shopping Destination
             </p>
@@ -98,7 +98,7 @@ const Login: React.FC = () => {
       </div>
 
       {/* Form Container */}
-      <div className="bg-white shadow-xl rounded-xl p-8 w-full max-w-md transition-transform hover:scale-[1.01] mt-4 mb-20">
+      <div className="bg-white shadow-xl rounded-xl p-4 sm:p-8 w-[95%] sm:w-full max-w-md transition-transform hover:scale-[1.01] mt-4 mb-20">
         <h1 className="text-3xl font-bold text-center mb-6 text-indigo-700">
           Sign In
         </h1>

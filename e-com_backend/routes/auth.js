@@ -1,6 +1,14 @@
 // backend/routes/auth.js
 const express = require("express");
-const bcrypt = require("bcrypt");
+// ORIGINAL CODE (kept for reference - this is what ran before the
+// Cloudflare changes). "bcrypt" has compiled C++ parts that cannot run
+// on Cloudflare Workers, so it's replaced below with "bcryptjs", a pure
+// JavaScript library with the exact same function names (.hash, .compare)
+// and the exact same hash format - existing user passwords still work.
+// const bcrypt = require("bcrypt");
+
+// NEW CODE (for Cloudflare):
+const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const pool = require("../db");
 require("dotenv").config();

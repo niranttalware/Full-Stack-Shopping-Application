@@ -5,7 +5,7 @@ const TermsCondition = () => {
   return (
     <FooterPageLayout title="Terms & Conditions" icon={FileText}>
       <p className="text-gray-700 leading-6 mb-4">
-        By accessing MyShop, you agree to follow these policies.
+        By accessing ShopHub, you agree to follow these policies.
       </p>
 
       <div className="space-y-4">
@@ -40,7 +40,7 @@ const TermsCondition = () => {
         <h3 className="font-semibold">Warranty & Service</h3>
         <ul className="list-disc ml-5 text-gray-700 space-y-1 mt-1">
           <li>Warranty is provided directly by the manufacturer</li>
-          <li>MyShop assists in connecting customers to service centers</li>
+          <li>ShopHub assists in connecting customers to service centers</li>
           <li>Warranty claims require valid invoices</li>
         </ul>
       </div>
@@ -53,10 +53,10 @@ const TermsCondition = () => {
       <p className="mt-4 text-gray-700">
         Questions?{" "}
         <a
-          href="mailto:support@myshop.com"
+          href="mailto:support@shophub.com"
           className="hover:underline text-indigo-600"
         >
-          support@myshop.com
+          support@shophub.com
         </a>
       </p>
     </FooterPageLayout>

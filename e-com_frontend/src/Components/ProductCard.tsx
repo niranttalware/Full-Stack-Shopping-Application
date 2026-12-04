@@ -13,14 +13,14 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const addToCart = useCartStore((state) => state.addToCart);
 
   return (
-    <div className="hover:shadow-2xl transition-all duration-300 rounded-2xl overflow-hidden flex flex-col group h-full min-h-[480px]">
+    <div className="hover:shadow-2xl transition-all duration-300 rounded-2xl overflow-hidden flex flex-col group h-full min-h-[400px] md:min-h-[480px]">
       <div
         key={product.id}
         className="rounded-2xl transition-all duration-300 p-3 flex flex-col items-center"
       >
         <div>
           <Link to={`/product/${product.id}`}>
-            <div className="w-full h-56 flex items-center justify-center rounded-xl mb-4 overflow-hidden flex-shrink-0">
+            <div className="w-full h-48 md:h-56 flex items-center justify-center rounded-xl mb-4 overflow-hidden flex-shrink-0">
               <img
                 src={product.image}
                 alt={product.title}
@@ -28,7 +28,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               />
             </div>
 
-            <h2 className="text-lg mx-4 font-semibold line-clamp-2 min-h-[4rem]">
+            <h2 className="text-base md:text-lg mx-4 font-semibold line-clamp-2 min-h-[3rem] md:min-h-[4rem]">
               {product.title}
             </h2>
 

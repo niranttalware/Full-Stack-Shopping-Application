@@ -9,7 +9,7 @@ const SkeletonOrderDetails = () => {
         <div className="skeleton-box h-10 w-52"></div>
       </div>
 
-      <div className="border p-5 rounded-2xl shadow-lg bg-gradient-to-br from-gray-100 to-gray-100 space-y-8">
+      <div className="border p-3 sm:p-5 rounded-2xl shadow-lg bg-gradient-to-br from-gray-100 to-gray-100 space-y-8">
         {/* Banner */}
         <div className="flex gap-4 p-4 bg-yellow-50 border border-yellow-300 rounded-xl shadow-sm">
           <div className="skeleton-box w-6 h-6 rounded-full"></div>
@@ -17,7 +17,7 @@ const SkeletonOrderDetails = () => {
         </div>
 
         {/* Order Info */}
-        <div className="flex justify-between items-start bg-gray-50 p-4 rounded-xl">
+        <div className="flex flex-col sm:flex-row justify-between items-start bg-gray-50 p-4 rounded-xl gap-4 sm:gap-0">
           <div className="space-y-3">
             <div className="skeleton-box h-5 w-48"></div>
             <div className="flex items-center gap-2">
@@ -37,7 +37,7 @@ const SkeletonOrderDetails = () => {
           <div className="skeleton-box h-5 w-40 mb-4"></div>
 
           {/* Timeline */}
-          <div className="relative flex justify-between items-center mt-6">
+          <div className="relative flex justify-between items-center mt-6 overflow-x-auto pb-4 sm:pb-0">
             {/* Background line */}
             <div className="absolute top-1/2 left-0 w-full h-1 bg-gray-300 -z-10"></div>
 
@@ -69,7 +69,7 @@ const SkeletonOrderDetails = () => {
           {[1, 2].map((i) => (
             <div
               key={i}
-              className="flex justify-between items-center p-4 bg-gray-50 rounded-xl shadow-sm"
+              className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-0 p-4 bg-gray-50 rounded-xl shadow-sm"
             >
               <div className="flex items-center gap-4">
                 <div className="skeleton-box w-20 h-20 rounded-lg"></div>

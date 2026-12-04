@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/shopping-icon-1.webp";
 import FacebookIcon from "../assets/svg/FacebookIcon";
@@ -10,33 +10,14 @@ import UpiIcon from "../assets/svg/UpiIcon";
 
 /* ------------ Footer Component ------------ */
 const Footer: React.FC = () => {
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
   const topCategories = [
     { name: "Electronics", to: "/main/Electronics" },
     { name: "MensWear", to: "/main/MensWear" },
   ];
 
-  const handleNewsletter = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Please enter a valid email");
-      return;
-    }
-
-    setError(null);
-    setSent(true);
-    setEmail("");
-
-    setTimeout(() => setSent(false), 3000);
-  };
-
   return (
-    <footer className="mt-12 bg-gray-900 text-gray-100">
-      <div className="max-w-7xl mx-auto px-10 py-8 grid grid-cols-1 md:grid-cols-12 gap-6">
+    <footer className="mt-8 md:mt-12 bg-gray-900 text-gray-100">
+      <div className="max-w-7xl mx-auto px-4 md:px-10 py-6 md:py-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-6">
         {/* Brand */}
         <div className="md:col-span-4">
           <Link to="/" className="flex items-center gap-3">
@@ -48,20 +29,20 @@ const Footer: React.FC = () => {
               />
             </div>
             <div>
-              <h3 className="text-xl font-bold">MyShop</h3>
+              <h3 className="text-xl font-bold">ShopHub</h3>
               <p className="text-sm text-gray-300">
                 Quality products. Trusted delivery.
               </p>
             </div>
           </Link>
 
-          <p className="mt-6 text-gray-400 text-sm">
+          <p className="mt-4 text-gray-400 text-sm">
             Email:{" "}
             <a
-              href="mailto:support@myshop.com"
+              href="mailto:support@shophub.com"
               className="hover:underline text-indigo-300"
             >
-              support@myshop.com
+              support@shophub.com
             </a>
           </p>
 
@@ -74,7 +55,7 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Links */}
-        <nav className="md:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-6">
+        <nav className="md:col-span-5 grid grid-cols-3 gap-2 sm:gap-6">
           <div>
             <h4 className="font-semibold mb-3">Shop</h4>
             <ul className="text-sm text-gray-400 space-y-2">
@@ -131,41 +112,19 @@ const Footer: React.FC = () => {
           </div>
         </nav>
 
-        {/* Newsletter + Payments */}
-        <div className="md:col-span-3">
-          <h4 className="font-semibold mb-3">Stay in the loop</h4>
-
-          <form onSubmit={handleNewsletter} className="flex flex-col gap-3">
-            <input
-              type="email"
-              value={email}
-              placeholder="you@domain.com"
-              onChange={(e) => setEmail(e.target.value)}
-              className="px-4 py-2 rounded-md text-gray-900"
-            />
-            <button className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
-              Subscribe
-            </button>
-            {error && <p className="text-sm text-red-400">{error}</p>}
-            {sent && <p className="text-sm text-green-400">Subscribed!</p>}
-          </form>
-
-          <div className="mt-4">
-            <h5 className="text-sm font-medium text-gray-300 mb-1">
-              We accept
-            </h5>
-
-            <div className="flex items-center gap-3">
-              <VisaIcon />
-              <MasterCardIcon />
-              <UpiIcon />
-            </div>
+        {/* Payments */}
+        <div className="md:col-span-3 flex flex-col justify-start">
+          <h4 className="font-semibold mb-3">We Accept</h4>
+          <div className="flex items-center gap-3">
+            <VisaIcon />
+            <MasterCardIcon />
+            <UpiIcon />
           </div>
         </div>
       </div>
 
       <div className="text-sm text-gray-400 py-4 text-center mt-[-30px]">
-        © {new Date().getFullYear()} MyShop — All rights reserved.
+        © {new Date().getFullYear()} ShopHub — All rights reserved.
       </div>
     </footer>
   );

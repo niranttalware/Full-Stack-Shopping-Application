@@ -124,28 +124,28 @@ const Checkout: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleCheckout = (e: React.FormEvent) => {
+  const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
     const order = {
-      id: Date.now().toString(),
-      date: new Date().toISOString(),
       items: cartItems,
       total: total + shippingCharge,
       address,
       status: "Processing" as const,
     };
 
-    // ⭐ Save order in store
-    addOrder(order);
+    // ⭐ Save order via API
+    const success = await addOrder(order);
 
-    toast.success("✅ Order placed successfully!", {
-      position: "top-center",
-    });
+    if (success) {
+      toast.success("✅ Order placed successfully!", {
+        position: "top-center",
+      });
 
-    clearCart();
-    navigate("/orders");
+      clearCart();
+      navigate("/orders");
+    }
   };
 
   const fieldClass = (field: string) =>
@@ -263,7 +263,7 @@ const Checkout: React.FC = () => {
   if (loading) return <SkeletonCheckout showAddressForm={showAddressForm} />;
 
   return (
-    <div className="w-full px-6 min-h-screen py-10">
+    <div className="w-full px-3 sm:px-6 min-h-screen py-10">
       <h1 className="text-3xl font-bold mb-10 text-center text-gray-800 flex items-center justify-center gap-2">
         <Receipt className="w-8 h-8 mt-1 text-orange-600" /> Checkout
       </h1>
@@ -367,7 +367,7 @@ const Checkout: React.FC = () => {
 
       {showWarning && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <div className="bg-white rounded-xl shadow-xl p-8 w-[35%] text-center">
+          <div className="bg-white rounded-xl shadow-xl p-4 sm:p-8 w-[90%] sm:w-[50%] md:w-[35%] text-center">
             <h2 className="text-xl font-semibold text-gray-800 mb-3 flex items-center justify-center gap-2">
               <AlertTriangle className="text-yellow-600 w-7 h-7" /> Please Login
             </h2>
@@ -402,7 +402,7 @@ const Checkout: React.FC = () => {
         <form
           ref={formRef}
           onSubmit={handleCheckout}
-          className="mt-12 bg-white shadow-lg rounded-2xl p-8 max-w-full mx-auto"
+          className="mt-12 bg-white shadow-lg rounded-2xl p-4 sm:p-8 max-w-full mx-auto"
         >
           <h2 className="text-2xl font-semibold mb-6 border-b pb-3 flex items-center justify-start gap-2">
             <MapPinHouse className="w-6 h-6 mt-1 text-blue-600" />
@@ -514,10 +514,7 @@ const Checkout: React.FC = () => {
               <select
                 value={address.state}
                 onChange={(e) => handleInputChange("state", e.target.value)}
-                className={`${fieldClass("state")} bg-white overflow-y-auto`}
-                style={{
-                  maxHeight: "10rem", // shows roughly 5–6 states when opened
-                }}
+                className={`${fieldClass("state")} bg-white`}
               >
                 <option value="">Select State</option>
                 {indianStates.map((state) => (

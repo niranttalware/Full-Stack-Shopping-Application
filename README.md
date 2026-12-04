@@ -1,103 +1,216 @@
-Shopping Application – Full Stack (React with TypeScript + Node.js + MySQL + TailwindCSS)
+# ShopHub – Full-Stack Shopping Application
 
-A full-stack e-commerce shopping application built using
-React (frontend), Node.js + Express (backend), MySQL (database), and TailwindCSS (UI styling).
+A full-stack e-commerce app with a customer storefront and an admin panel.
 
-This project includes complete shopping features for customers along with a secure Admin Panel for managing products and users.
+**Live demo:** https://shopping-app.nirantt3120.workers.dev/
 
+**Stack:** React 19 + TypeScript + Tailwind CSS · Node.js + Express 5 · MySQL (local) / Cloudflare D1 (production) · JWT auth · Playwright tests
 
-✨ Features
-User Features:
+## Features
 
-🔐 User authentication (Sign up, Login, Protected routes)
-🛍️ Browse and search products by categories
-⭐ View detailed product information with ratings
-🛒 Shopping cart management with persistent storage
-💳 Checkout and order placement
-📋 Order history and order details tracking
-👤 User profile management
-Admin Features:
+**Customers**
+- Sign up, log in, protected routes
+- Browse and search products by category
+- Product details with ratings
+- Cart with persistent storage
+- Checkout and order placement
+- Order history, order details, order cancellation
 
-📊 Admin dashboard for product management
-🏷️ Category management with hierarchical structure
-📦 Product CRUD operations
-📈 Manage product inventory
-Technical Features:
+**Admin**
+- Dashboard for products and orders
+- Product CRUD (add, edit, delete)
+- Hierarchical categories
+- Update order status, view all orders, manage users
 
-🎨 Responsive design with Tailwind CSS
-✅ Automated testing with Playwright
-🔄 Context API for state management (Search, Cart, Orders, Auth)
-💾 SQLite database for persistent data storage
-🛠️ Tech Stack
-Frontend:
+## How it is deployed
 
-React with TypeScript
-Tailwind CSS
-Playwright (Testing)
-Backend:
+The app runs on **Cloudflare Workers** as a single Worker that serves both parts:
 
-Node.js with Express.js
-SQLite Database
-JWT Authentication
+| Part | How it runs on Cloudflare |
+|---|---|
+| Frontend | Built React files (`e-com_frontend/build`) served as static assets |
+| Backend | Express app wrapped by `worker-entry.js` (`httpServerHandler`), handling `/api/*` |
+| Database | Cloudflare **D1** (SQLite), bound as `DB` in `wrangler.jsonc` |
+| Secrets | `JWT_SECRET`, stored with `wrangler secret` |
 
-Database
-MySQL
-Sequelize / MySQL queries
+Locally the same code runs as a normal Node server against MySQL. `db.js` uses the local MySQL pool by default and switches to D1 when `worker-entry.js` starts on Cloudflare.
 
+## Project structure
 
-⚙️ Installation & Setup
-1️⃣ Clone the Repository
-git clone https://github.com/Nirant-talware/Shopping-Application.git
-cd Shopping-Application
+```
+e-com_backend/
+  server.js          Express app (runs locally with node)
+  worker-entry.js    Cloudflare entry point (not used locally)
+  wrangler.jsonc     Cloudflare config (D1 binding, static assets)
+  db.js              MySQL pool locally, D1 adapter on Cloudflare
+  routes/            auth, products, orders
+  middlewares/       JWT auth and admin checks
+  db/d1-schema.sql   D1 (SQLite) schema
+seedProducts.js      Seeds products
+e-com_frontend/
+  src/               React app
+  tests/             Playwright tests
+shopdb.sql           MySQL dump (products + users) for local setup
+```
 
-2️⃣ Frontend Setup
-cd e-com_frontend
-npm install
-npm start
+## Run locally
 
-App will run at:
-http://localhost:3000
+**Requirements:** Node.js 18+, MySQL 8.
 
-3️⃣ Backend Setup
+### 1. Database
+
+In the MySQL client:
+
+```sql
+CREATE DATABASE IF NOT EXISTS shopdb;
+USE shopdb;
+source /path/to/shopdb.sql;
+
+CREATE TABLE IF NOT EXISTS orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  total DECIMAL(10,2) NOT NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'Processing',
+  addr_fullName VARCHAR(150), addr_mobile VARCHAR(20), addr_house VARCHAR(255),
+  addr_pincode VARCHAR(10), addr_city VARCHAR(100), addr_state VARCHAR(100),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  order_id INT NOT NULL,
+  product_id VARCHAR(50), title VARCHAR(255), price DECIMAL(10,2),
+  quantity INT, image TEXT,
+  FOREIGN KEY (order_id) REFERENCES orders(id)
+);
+```
+
+`shopdb.sql` creates `products` and `users`. The two `orders` tables are not in that dump, so create them as above.
+
+### 2. Backend (port 5000)
+
+Create `e-com_backend/.env` (git-ignored):
+
+```
+PORT=5000
+DB_HOST=localhost
+DB_USER=root
+DB_PASS=your-mysql-password
+DB_NAME=shopdb
+DB_PORT=3306
+JWT_SECRET=any-long-random-text
+```
+
+Note the variable is `DB_PASS`, not `DB_PASSWORD`.
+
+```bash
 cd e-com_backend
 npm install
 npm start
+```
 
-Backend will run at:
-http://localhost:8080
+Check it at http://localhost:5000/api/products. The backend connects with SSL (`rejectUnauthorized: false`) in `db.js`; if your local MySQL has SSL disabled, adjust the `ssl` option there.
 
+### 3. Frontend (port 3000)
 
-🗃️ Database Setup (MySQL)
-Install MySQL
-Create a database (e.g. shopping_app)
-Update DB credentials in backend config
-Run backend so tables auto-generate OR import provided SQL file
+Create `e-com_frontend/.env.development` (git-ignored):
 
+```
+REACT_APP_API_URL=http://localhost:5000
+```
 
-🔐 Environment Variables
+```bash
+cd e-com_frontend
+npm install        # add --legacy-peer-deps if you hit a peer dependency conflict
+npm start
+```
 
-Create a .env file inside backend:
+Open http://localhost:3000. Restart `npm start` after editing env files.
 
-PORT=8080
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=yourpassword
-DB_NAME=shopping_app
-JWT_SECRET=your_secret_key
+### Demo accounts
 
+| Role | Email | Password |
+|---|---|---|
+| User | xyz@gmail.com | 123456 |
+| Admin | admin@gmail.com | admin@123 |
 
-📦 API Endpoints Overview
+These are seeded demo accounts. Change them on any public deployment.
 
-Auth
-POST /register
-POST /login
-Products
-GET /products
-POST /products (Admin)
-PUT /products/:id (Admin)
-DELETE /products/:id (Admin)
-Orders
-POST /create-order
-GET /orders/:userId
-GET /order-details/:orderId
+## Development workflow (change → test locally → redeploy)
 
+Run these from `e-com_backend`. Wrangler is installed as a dev dependency.
+
+| Step | Command | What it does |
+|---|---|---|
+| 1. Develop | `npm run dev` + `npm start` in `e-com_frontend` | Express with auto-reload on MySQL, React dev server |
+| 2. Test on the Cloudflare runtime | `npm run d1:schema:local` (once), then `npm run cf:preview` | Builds the frontend and runs the Worker locally on http://localhost:8787 with a **local** D1 copy |
+| 3. Check the deploy builds | `npm run cf:dry-run` | Builds and validates, uploads nothing |
+| 4. Deploy | `npm run cf:deploy` | Builds the frontend, then deploys the Worker |
+
+Rules that keep local and Cloudflare in sync:
+
+- **Database changes go in two places.** If you add or change a table or column, update the MySQL setup (`shopdb.sql` / the SQL in this README) **and** `db/d1-schema.sql`. Apply the change to live D1 with `npx wrangler d1 execute shopping-app-db --remote --command "ALTER TABLE ..."`. `d1:schema:remote` re-runs the whole file and would fail on existing tables, so don't use it on a live database.
+- **Write SQL both databases accept.** D1 is SQLite and local is MySQL. Stick to plain `SELECT/INSERT/UPDATE/DELETE` with `?` placeholders, as the existing routes do, and avoid MySQL-only functions.
+- **Add new env settings in both places.** Local values go in `e-com_backend/.env`. On Cloudflare, secrets go through `npx wrangler secret put NAME`.
+- **Frontend API calls** must use `apiUrl()` from `src/api/apiUrl.ts` so they work with both `http://localhost:5000` and the relative paths used on Cloudflare.
+- **Seed data** for local MySQL comes from `shopdb.sql`; for D1 from `db/d1-schema.sql`. Keep them in step.
+
+The "Database connection failed" lines you may see when running `cf:preview` come from the startup check in `server.js`, which tries MySQL. They are harmless on Cloudflare because requests use D1.
+
+## Deploy to Cloudflare
+
+**Requirements:** a Cloudflare account and `npx wrangler login`.
+
+1. **Create the D1 database** (once) and put its `database_id` in `e-com_backend/wrangler.jsonc`:
+   ```bash
+   cd e-com_backend
+   npx wrangler d1 create shopping-app-db
+   ```
+2. **Apply the schema** (once, plus seed data as needed):
+   ```bash
+   npx wrangler d1 execute shopping-app-db --remote --file=db/d1-schema.sql
+   ```
+3. **Set the JWT secret** (once):
+   ```bash
+   npx wrangler secret put JWT_SECRET
+   ```
+4. **Build the frontend.** `.env.production` leaves `REACT_APP_API_URL` empty, so the app calls relative `/api/...` paths on the same domain:
+   ```bash
+   cd ../e-com_frontend
+   npm run build
+   ```
+5. **Deploy the Worker** (serves the build folder plus the API):
+   ```bash
+   cd ../e-com_backend
+   npx wrangler deploy
+   ```
+
+`run_worker_first: ["/api/*"]` in `wrangler.jsonc` sends API requests to Express, and every other path falls back to the React app so client-side routing works.
+
+Local MySQL data and Cloudflare D1 data are separate databases.
+
+## API overview
+
+All routes are prefixed with `/api`. Admin routes need an admin JWT.
+
+| Area | Endpoints |
+|---|---|
+| Auth | `POST /auth/signup`, `POST /auth/login`, `GET /auth/users` (admin), `DELETE /auth/user/:id` (admin) |
+| Products | `GET /products`, `GET /products/:id`, `GET /products/category/:name`, `POST /products` (admin), `PUT /products/:id` (admin), `DELETE /products/:id` (admin) |
+| Orders | `POST /orders`, `GET /orders`, `PUT /orders/:id/cancel`, `GET /orders/all` (admin), `PUT /orders/:id/status` (admin) |
+
+## Tests
+
+Playwright end-to-end tests live in `e-com_frontend/tests` (login, product flow, checkout flow):
+
+```bash
+cd e-com_frontend
+npx playwright test
+```
+
+## Security notes
+
+- Never commit `.env` files, API tokens or database passwords. `.env` and `.env.development` are git-ignored.
+- Set production secrets with `wrangler secret`, not in files.
+- On Cloudflare, order creation is not wrapped in a real database transaction (D1 runs each statement as it executes), so a failure part-way can leave a partial order.

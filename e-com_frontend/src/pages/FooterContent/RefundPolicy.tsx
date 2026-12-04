@@ -43,10 +43,10 @@ const RefundPolicy = () => {
       <p className="mt-4 text-gray-700">
         Delay? Contact{" "}
         <a
-          href="mailto:support@myshop.com"
+          href="mailto:support@shophub.com"
           className="hover:underline text-indigo-600"
         >
-          support@myshop.com
+          support@shophub.com
         </a>
       </p>
     </FooterPageLayout>
